@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incidencias del Centro</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Gestión de Incidencias del Centro</h1>
+    <div id="usuario-info" class="usuario-info oculto">
+      <span id="usuario-nombre"></span>
+      <span id="usuario-rol" class="badge-rol"></span>
+      <button id="btn-logout" class="secundario">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <div id="mensaje" class="mensaje oculto" role="status"></div>
+
+  <main>
+    <!-- LOGIN Y REGISTRO -->
+    <section id="seccion-auth" class="panel">
+      <div class="auth-grid">
+        <div>
+          <h2>Iniciar sesión</h2>
+          <form id="form-login">
+            <label>Email
+              <input type="email" name="email" placeholder="ana@centro.es" required>
+            </label>
+            <label>Contraseña
+              <input type="password" name="password" required>
+            </label>
+            <button type="submit" class="primario">Entrar</button>
+          </form>
+        </div>
+
+        <div>
+          <h2>Registro de usuario</h2>
+          <form id="form-register">
+            <label>Nombre
+              <input type="text" name="nombre" placeholder="Ana García" required>
+            </label>
+            <label>Email
+              <input type="email" name="email" placeholder="ana@centro.es" required>
+            </label>
+            <label>Contraseña (mín. 6 caracteres)
+              <input type="password" name="password" minlength="6" required>
+            </label>
+            <button type="submit" class="primario">Registrarse</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONA PRIVADA -->
+    <div id="seccion-app" class="oculto">
+      <!-- NUEVA INCIDENCIA -->
+      <section class="panel">
+        <h2>Nueva incidencia</h2>
+        <form id="form-incidencia">
+          <label>Título
+            <input type="text" name="titulo" placeholder="Ej: Proyector aula 101 no enciende" required>
+          </label>
+          <label>Descripción
+            <textarea name="descripcion" rows="2" placeholder="Describe el problema..." required></textarea>
+          </label>
+          <div>
+            <button type="submit" class="primario">Registrar incidencia</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- CONSULTAR POR ID (útil para comprobar acceso propio vs ajeno) -->
+      <section class="panel">
+        <h2>Consultar incidencia por ID</h2>
+        <form id="form-buscar-id" class="inline">
+          <label>ID de incidencia
+            <input type="number" name="id" min="1" placeholder="Ej: 15" required>
+          </label>
+          <button type="submit" class="secundario">Consultar</button>
+        </form>
+        <div id="detalle-incidencia" class="detalle-box oculto"></div>
+      </section>
+
+      <!-- LISTADO DE INCIDENCIAS -->
+      <section class="panel">
+        <div class="barra">
+          <h2 id="titulo-incidencias">Incidencias</h2>
+          <button id="btn-recargar-incidencias" class="secundario">Actualizar</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Título</th>
+              <th>Descripción</th>
+              <th>Autor</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-incidencias"></tbody>
+        </table>
+      </section>
+
+      <!-- PANEL DE ADMINISTRACIÓN (solo ADMIN) -->
+      <section id="seccion-admin" class="panel oculto">
+        <div class="barra">
+          <h2>Administración de usuarios</h2>
+          <button id="btn-recargar-usuarios" class="secundario">Actualizar usuarios</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Rol actual</th>
+              <th>Cambiar rol</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-usuarios"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
